@@ -316,6 +316,7 @@ body.focus-mode .app-layout {
   perspective: 1200px;
   cursor: pointer;
   user-select: none;
+  -webkit-user-select: none;
   touch-action: pan-y;
   margin-bottom: 1rem;
 }
@@ -335,6 +336,7 @@ body.focus-mode .app-layout {
   position: absolute;
   inset: 0;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);

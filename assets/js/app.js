@@ -408,39 +408,19 @@ function wireEvents() {
   });
 
   const cardEl = document.getElementById("fc-card");
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let touchMoved = false;
-  let suppressNextClick = false;
+  cardEl.addEventListener("click", () => cardEl.classList.toggle("flipped"));
 
-  cardEl.addEventListener("click", () => {
-    if (suppressNextClick) {
-      suppressNextClick = false;
-      return;
-    }
-    cardEl.classList.toggle("flipped");
-  });
+  let startX = 0;
+  let startY = 0;
+  let didSwipe = false;
 
   cardEl.addEventListener(
     "touchstart",
     (e) => {
       if (!e.touches || e.touches.length !== 1) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-      touchMoved = false;
-    },
-    { passive: true }
-  );
-
-  cardEl.addEventListener(
-    "touchmove",
-    (e) => {
-      if (!e.touches || e.touches.length !== 1) return;
-      const dx = Math.abs(e.touches[0].clientX - touchStartX);
-      const dy = Math.abs(e.touches[0].clientY - touchStartY);
-      if (dx > 10 || dy > 10) {
-        touchMoved = true;
-      }
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      didSwipe = false;
     },
     { passive: true }
   );
@@ -448,29 +428,32 @@ function wireEvents() {
   cardEl.addEventListener(
     "touchend",
     (e) => {
-      if (!touchMoved || !e.changedTouches || e.changedTouches.length === 0) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (!e.changedTouches || !e.changedTouches.length || state.filtered.length === 0) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
 
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-        if (e.cancelable) e.preventDefault();
-        suppressNextClick = true;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        didSwipe = true;
         if (dx < 0) {
-          document.getElementById("fc-next-btn").click();
+          state.fcIndex = (state.fcIndex + 1) % state.filtered.length;
         } else {
-          document.getElementById("fc-prev-btn").click();
+          state.fcIndex = (state.fcIndex - 1 + state.filtered.length) % state.filtered.length;
         }
+        renderFlashcard();
       }
     },
-    { passive: false }
+    { passive: true }
   );
 
   cardEl.addEventListener(
-    "touchcancel",
-    () => {
-      touchMoved = false;
+    "click",
+    (e) => {
+      if (didSwipe) {
+        e.stopImmediatePropagation();
+        didSwipe = false;
+      }
     },
-    { passive: true }
+    true
   );
 
   document.getElementById("fc-prev-btn").addEventListener("click", () => {
@@ -596,7 +579,9 @@ async function init() {
   applyFilters();
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
   }
 }
 
