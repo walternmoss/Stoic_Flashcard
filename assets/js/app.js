@@ -408,7 +408,70 @@ function wireEvents() {
   });
 
   const cardEl = document.getElementById("fc-card");
-  cardEl.addEventListener("click", () => cardEl.classList.toggle("flipped"));
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchMoved = false;
+  let suppressNextClick = false;
+
+  cardEl.addEventListener("click", () => {
+    if (suppressNextClick) {
+      suppressNextClick = false;
+      return;
+    }
+    cardEl.classList.toggle("flipped");
+  });
+
+  cardEl.addEventListener(
+    "touchstart",
+    (e) => {
+      if (!e.touches || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchMoved = false;
+    },
+    { passive: true }
+  );
+
+  cardEl.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!e.touches || e.touches.length !== 1) return;
+      const dx = Math.abs(e.touches[0].clientX - touchStartX);
+      const dy = Math.abs(e.touches[0].clientY - touchStartY);
+      if (dx > 10 || dy > 10) {
+        touchMoved = true;
+      }
+    },
+    { passive: true }
+  );
+
+  cardEl.addEventListener(
+    "touchend",
+    (e) => {
+      if (!touchMoved || !e.changedTouches || e.changedTouches.length === 0) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        if (e.cancelable) e.preventDefault();
+        suppressNextClick = true;
+        if (dx < 0) {
+          document.getElementById("fc-next-btn").click();
+        } else {
+          document.getElementById("fc-prev-btn").click();
+        }
+      }
+    },
+    { passive: false }
+  );
+
+  cardEl.addEventListener(
+    "touchcancel",
+    () => {
+      touchMoved = false;
+    },
+    { passive: true }
+  );
 
   document.getElementById("fc-prev-btn").addEventListener("click", () => {
     if (!state.filtered.length) return;

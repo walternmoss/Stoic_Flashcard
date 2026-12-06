@@ -1,4 +1,4 @@
-const CACHE_NAME = "stoic-flashcards-v2";
+const CACHE_NAME = "stoic-flashcards-v3";
 const ASSETS = [
   "./",
   "./index.html",
