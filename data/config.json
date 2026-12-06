@@ -1,0 +1,256 @@
+{
+  "app_title": "Stoic Greek Lexicon & Practice Studio",
+  "app_subtitle": "Inflected forms & idiomatic phrases from Marcus Aurelius and Epictetus",
+  "modes": [
+    {
+      "id": "flashcards",
+      "label": "3D Flashcards"
+    },
+    {
+      "id": "multiple_choice",
+      "label": "Multiple Choice"
+    },
+    {
+      "id": "morphology_drill",
+      "label": "Parsing Drill"
+    },
+    {
+      "id": "browse_table",
+      "label": "Lexicon Table"
+    }
+  ],
+  "tag_groups": [
+    {
+      "id": "entry_type",
+      "label": "Entry Type",
+      "tags": [
+        {
+          "id": "type_word",
+          "label": "Inflected Words"
+        },
+        {
+          "id": "type_phrase",
+          "label": "Stoic Phrases & Collocations"
+        }
+      ]
+    },
+    {
+      "id": "frequency",
+      "label": "Frequency Tier",
+      "tags": [
+        {
+          "id": "freq_core_20plus",
+          "label": "Core (20+ uses)"
+        },
+        {
+          "id": "freq_high_10_19",
+          "label": "High (10–19 uses)"
+        },
+        {
+          "id": "freq_mid_3_9",
+          "label": "Recurring (3–9 uses)"
+        },
+        {
+          "id": "freq_rare_1_2",
+          "label": "Rare (1–2 uses)"
+        }
+      ]
+    },
+    {
+      "id": "corpus",
+      "label": "Source Text",
+      "tags": [
+        {
+          "id": "corpus_both",
+          "label": "Shared (Both Texts)"
+        },
+        {
+          "id": "corpus_meditations",
+          "label": "Meditations Only"
+        },
+        {
+          "id": "corpus_enchiridion",
+          "label": "Enchiridion Only"
+        }
+      ]
+    },
+    {
+      "id": "stoic_themes",
+      "label": "Stoic Concepts",
+      "tags": [
+        {
+          "id": "dichotomy_of_control",
+          "label": "Dichotomy of Control"
+        },
+        {
+          "id": "nature_logos",
+          "label": "Nature & Logos"
+        },
+        {
+          "id": "ruling_faculty",
+          "label": "Ruling Faculty (Hegemonikon)"
+        },
+        {
+          "id": "impressions_assent",
+          "label": "Impressions & Assent"
+        },
+        {
+          "id": "desire_impulse",
+          "label": "Desire, Aversion & Impulse"
+        },
+        {
+          "id": "virtue_indifferents",
+          "label": "Virtue & Indifferents"
+        },
+        {
+          "id": "fate_providence",
+          "label": "Fate & Providence"
+        },
+        {
+          "id": "mortality_flux",
+          "label": "Mortality & Flux"
+        }
+      ]
+    },
+    {
+      "id": "pos",
+      "label": "Part of Speech",
+      "tags": [
+        {
+          "id": "pos_noun",
+          "label": "Noun"
+        },
+        {
+          "id": "pos_verb",
+          "label": "Verb"
+        },
+        {
+          "id": "pos_adj",
+          "label": "Adjective / Participle"
+        },
+        {
+          "id": "pos_pron",
+          "label": "Pronoun"
+        },
+        {
+          "id": "pos_art",
+          "label": "Article"
+        },
+        {
+          "id": "pos_prep",
+          "label": "Preposition"
+        },
+        {
+          "id": "pos_adv",
+          "label": "Adverb"
+        },
+        {
+          "id": "pos_conj",
+          "label": "Conjunction"
+        },
+        {
+          "id": "pos_part",
+          "label": "Particle"
+        },
+        {
+          "id": "pos_interj",
+          "label": "Interjection"
+        },
+        {
+          "id": "pos_phrase",
+          "label": "Phrase"
+        }
+      ]
+    },
+    {
+      "id": "grammar_case",
+      "label": "Case",
+      "tags": [
+        {
+          "id": "case_nominative",
+          "label": "Nominative"
+        },
+        {
+          "id": "case_genitive",
+          "label": "Genitive"
+        },
+        {
+          "id": "case_dative",
+          "label": "Dative"
+        },
+        {
+          "id": "case_accusative",
+          "label": "Accusative"
+        },
+        {
+          "id": "case_vocative",
+          "label": "Vocative"
+        }
+      ]
+    },
+    {
+      "id": "grammar_num_gen",
+      "label": "Number & Gender",
+      "tags": [
+        {
+          "id": "num_singular",
+          "label": "Singular"
+        },
+        {
+          "id": "num_plural",
+          "label": "Plural"
+        },
+        {
+          "id": "gen_masculine",
+          "label": "Masculine"
+        },
+        {
+          "id": "gen_feminine",
+          "label": "Feminine"
+        },
+        {
+          "id": "gen_neuter",
+          "label": "Neuter"
+        }
+      ]
+    },
+    {
+      "id": "grammar_forms",
+      "label": "Special Forms & Declension",
+      "tags": [
+        {
+          "id": "morph_participle",
+          "label": "Participle"
+        },
+        {
+          "id": "morph_infinitive",
+          "label": "Infinitive"
+        },
+        {
+          "id": "morph_imperative",
+          "label": "Imperative"
+        },
+        {
+          "id": "morph_elided",
+          "label": "Elided Form"
+        },
+        {
+          "id": "decl_1st",
+          "label": "1st Declension"
+        },
+        {
+          "id": "decl_2nd",
+          "label": "2nd Declension"
+        },
+        {
+          "id": "decl_3rd",
+          "label": "3rd Declension"
+        },
+        {
+          "id": "decl_pronoun_article",
+          "label": "Pronoun / Article"
+        }
+      ]
+    }
+  ]
+}
